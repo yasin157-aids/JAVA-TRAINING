@@ -1,12 +1,12 @@
-package day3;
+package day7;
 
 public class forloop {
-     public static void main(String[] args){
-        
-        for(int i=1;i<=5;i++){
-            System.out.println(i);
+    public static void main(String[] args) {
+        String str = "Python,Java,C++";
+        System.out.println(str);
+        String[] arr=str.split(",");
+        for(int i = 0;i<arr.length;i++){
+            System.out.println(arr[i]);
         }
-
-     }
-    
+    }
 }
