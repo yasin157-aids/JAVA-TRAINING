@@ -1,13 +1,18 @@
-package day3;
-
+import java.util.Scanner;
 public class factorial {
-    public static void main(String[] args) {
-        int n = 5;
-        int factorial =1;
-        for(int i=1;i<=n;i++){
-            factorial=factorial*i;
-              
+    static int factorial(int n){
+        if (n==0 || n==1){
+            return 1;
         }
-        System.out.println("Factorial:"+ factorial); 
+        return n*factorial(n-1);
+    }
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter your number:");
+        int num = sc.nextInt();
+        int result =factorial(num);
+        System.out.println(result);
+        sc.close();()
+
     }
 }
