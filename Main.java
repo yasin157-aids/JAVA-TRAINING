@@ -1,104 +1,78 @@
-package day12;
-class Bank {
+package day14;
 
-    // Static variable
-    static String bankName = "SBI Bank";
 
-    // Private variables (Encapsulation)
-    private String name;
-    private int accountNo;
-    private double balance;
 
-    // Static block
-    static {
-        System.out.println("Welcome to SBI Bank");
+class Payment {
+    double amount;
+
+    Payment(double amount) {
+        this.amount = amount;
     }
 
-    // Constructor
-    public Bank(String name, int accountNo, double balance) {
+    void processPayment() {
+        System.out.println("Processing Payment");
+    }
+}
 
-        this.name = name;
-        this.accountNo = accountNo;
-        this.balance = balance;
+class UPIPayment extends Payment {
+
+    UPIPayment(double amount) {
+        super(amount);
     }
 
-    // Getter methods
-    public String getName() {
-        return name;
+    @Override
+    void processPayment() {
+        System.out.println("UPI Payment");
+        System.out.println("Amount: " + amount);
+        System.out.println("Payment completed using UPI");
+    }
+}
+
+class CreditCardPayment extends Payment {
+
+    CreditCardPayment(double amount) {
+        super(amount);
     }
 
-    public int getAccountNo() {
-        return accountNo;
+    @Override
+    void processPayment() {
+        System.out.println("Credit Card Payment");
+        System.out.println("Amount: " + amount);
+        System.out.println("Payment completed using Credit Card");
+    }
+}
+
+class CashPayment extends Payment {
+
+    CashPayment(double amount) {
+        super(amount);
     }
 
-    public double getBalance() {
-        return balance;
-    }
-
-    // Setter method
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    // Deposit method
-    public void deposit(double amount) {
-
-        if (amount > 0) {
-            balance = balance + amount;
-            System.out.println("Deposited: " + amount);
-        }
-    }
-
-    // Withdraw method
-    public void withdraw(double amount) {
-
-        if (amount > 0 && amount <= balance) {
-            balance = balance - amount;
-            System.out.println("Withdrawn: " + amount);
-        } else {
-            System.out.println("Insufficient balance");
-        }
-    }
-
-    // Check balance method
-    public void checkBalance() {
-        System.out.println("Balance: " + balance);
-    }
-
-    // Display method
-    public void display() {
-
-        System.out.println("Bank: " + bankName);
-        System.out.println("Name: " + name);
-        System.out.println("Account Number: " + accountNo);
-        System.out.println("Balance: " + balance);
-    }
-
-    // Static method
-    public static void bankDetails() {
-        System.out.println("Bank Name: " + bankName);
+    @Override
+    void processPayment() {
+        System.out.println("Cash Payment");
+        System.out.println("Amount: " + amount);
+        System.out.println("Payment completed using Cash");
     }
 }
 
 public class Main {
-
     public static void main(String[] args) {
 
-        // Object creation
-        Bank b1 = new Bank("Arun", 101, 5000);
+        Payment p;
 
-        // Calling methods
-        b1.display();
+        p = new UPIPayment(1500);
+        p.processPayment();
 
-        b1.deposit(1000);
+        System.out.println();
 
-        b1.checkBalance();
+        p = new CreditCardPayment(2500);
+        p.processPayment();
 
-        b1.withdraw(500);
+        System.out.println();
 
-        b1.checkBalance();
-
-        // Calling static method
-        Bank.bankDetails();
+        p = new CashPayment(500);
+        p.processPayment();
     }
 }
+
