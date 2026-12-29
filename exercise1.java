@@ -1,19 +1,24 @@
-package day5;
 
 public class exercise1 {
     public static void main(String[] args){
-         int[] a = new int[3];
-        double[] b = new double[3];
-        float[] c = new float[3];
-        char[] d = new char[3];
-        boolean[] e = new boolean[3];
-        String[] f = new String[3];
-
-        System.out.println("Integer: " + java.util.Arrays.toString(a));
-        System.out.println("Double: " + java.util.Arrays.toString(b));
-        System.out.println("Float: " + java.util.Arrays.toString(c));
-        System.out.println("Character: " + java.util.Arrays.toString(d));
-        System.out.println("Boolean: " + java.util.Arrays.toString(e));
-        System.out.println("String: " + java.util.Arrays.toString(f));
+        int totalAmount=5000;
+        int quantity=0;
+        try{
+            System.out.println("Order process started");
+            try{
+                int pricePerItem=totalAmount/quantity;
+                System.out.println("Price per item is: "+pricePerItem);
+            }
+            catch(ArithmeticException e){
+                System.out.println("Quantity cannot be zero");
+            }
+            System.out.println("Order details checked");
+            int[] orderIds={101,102,103};
+            System.out.println("Order ID is: "+orderIds[3]);
+        }
+        catch(ArrayIndexOutOfBoundsException e){
+            System.out.println("Order ID not found");
+        }
+        System.out.println("Application completed");
     }
 }
