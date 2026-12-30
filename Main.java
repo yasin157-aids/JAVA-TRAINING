@@ -1,21 +1,39 @@
-package day13a;
+package day17;
+import java.util.*;
 
-abstract class vehicle{
-    void start(){
-        System.out.println("Vehicle is starting");
+class Student {
+    int id;
+    String name;
+    int marks;
+
+    Student(int id, String name, int marks) {
+        this.id = id;
+        this.name = name;
+        this.marks = marks;
     }
 }
-class car  extends vehicle{
-    void drive(){
-        System.out.println("Car is moving");
+
+class NameComparator implements Comparator<Student> {
+
+    public int compare(Student s1, Student s2) {
+        return s1.name.compareTo(s2.name);
     }
 }
+
 public class Main {
-    public static void main(String[] args){
-        car c =  new car();
- 
-        c.start();
-        c.drive();
+    public static void main(String args[]) {
+        ArrayList<Student> students = new ArrayList<>();
+        students.add(new Student(101, "Yasin", 85));
+        students.add(new Student(102, "Yakesh", 90));
+        students.add(new Student(103, "Pratheebha", 60));
+        students.add(new Student(104, "Rasswanth", 54));
+
+        Collections.sort(students, new NameComparator());
+
+        System.out.println("Students sorted by name:");
+
+        for (Student s : students) {
+            System.out.println(s.id + " " + s.name + " " + s.marks);
+        }
     }
-    
 }
